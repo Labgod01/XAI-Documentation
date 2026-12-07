@@ -6,6 +6,9 @@ from pathlib import Path
 from sklearn.inspection import PartialDependenceDisplay
 from sklearn.base import BaseEstimator, ClassifierMixin
 from multi_output import class_suffix, to_json_value
+from sklearn.inspection import partial_dependence
+from scipy.stats.mstats import mquantiles
+from evaluation_inputs import timed, save_record
 
 
 class _SwappedBinaryClassifier(ClassifierMixin, BaseEstimator):
@@ -43,7 +46,8 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
     metadata = prepared_inputs["metadata"]
     current_target = metadata["active_target"]
     scope = unified_payload["scope"] 
-    # targets = metadata.get("targets", [current_target])
+    # Multi-target: main.py runs this method once per target, on a single-target
+    # view of the model (multi_output.make_target_view)
     targets = [current_target]
 
     if df is None:
@@ -140,7 +144,8 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
                 common_parameters = {
                     "grid_resolution": 20,
                     "subsample": 50,
-                    "random_state": unified_payload["metadata"]["random_state"]
+                    "random_state": unified_payload["metadata"]["random_state"],
+                    "method": "brute"      # average over the real rows (Friedman's PDP), same for every model
                 }
                 if task_type == "classification":
                     common_parameters["response_method"] = "predict_proba"
@@ -151,6 +156,62 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
                         estimator = _SwappedBinaryClassifier(model)
                     print(f"Explained class: {explained_class}")
 
+                # Compute PDP and ICE once, with sklearn's partial_dependence (the
+                # function PartialDependenceDisplay calls inside); the plots and the
+                # json are built from these values. With --evaluate (global scope)
+                # every feature, for the metrics; otherwise only the plotted ones.
+                evaluate = run_pdp and prepared_inputs.get("eval_instance_idx") is not None
+                plotted = ((selected_features if run_pdp else [])
+                           + (ice_features if run_ice else []))
+                computed = (
+                    list(range(len(feature_names))) if evaluate
+                    else sorted({feature_names.index(f) for f in plotted})
+                )
+                pd_parameters = {
+                    "grid_resolution": common_parameters["grid_resolution"],
+                    "method": common_parameters["method"],
+                    "kind": "both",
+                }
+                if task_type == "classification":
+                    pd_parameters["response_method"] = "predict_proba"
+
+                def compute_pd():
+                    """PDP + ICE of the computed features, with the framework's settings."""
+                    return {
+                        j: partial_dependence(estimator, X_pdp, [j], **pd_parameters)
+                        for j in computed
+                    }
+
+                pd_results, pd_seconds = timed(compute_pd)
+
+                # Output row of the explained class: as sklearn, the class position
+                # for 3+ classes; the only row for regression and binary
+                target_idx = (
+                    int(np.searchsorted(estimator.classes_, explained_class))
+                    if task_type == "classification" and len(model.classes_) > 2
+                    else 0
+                )
+
+                def display_from(features, kind):
+                    """sklearn's PDP/ICE plot built from the values computed above:
+                    the steps of PartialDependenceDisplay.from_estimator, without
+                    computing again."""
+                    indices = [feature_names.index(f) for f in features]
+                    display = PartialDependenceDisplay(
+                        pd_results=[pd_results[j] for j in indices],
+                        features=[(j,) for j in indices],
+                        feature_names=feature_names,
+                        target_idx=target_idx,
+                        deciles={
+                            j: mquantiles(X_pdp.iloc[:, j], prob=np.arange(0.1, 1.0, 0.1))
+                            for j in indices
+                        },
+                        kind=kind,
+                        subsample=common_parameters["subsample"],
+                        random_state=common_parameters["random_state"],
+                    )
+                    return display.plot(centered=False)
+
                 pdp_display = None
                 ice_display = None
 
@@ -158,13 +219,7 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
                 if run_pdp:
                     print("\nComputing Partial Dependence plots...")
 
-                    pdp_display = PartialDependenceDisplay.from_estimator(
-                        estimator=estimator,
-                        X=X_pdp,
-                        features=selected_features,
-                        kind="average",
-                        **common_parameters
-                    )
+                    pdp_display = display_from(selected_features, kind="average")
                     pdp_display.figure_.suptitle(
                         f"Partial Dependence Plots (PDP){title_class}",
                         fontsize=16
@@ -178,14 +233,7 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
                 if run_ice:
                     print("\nComputing ICE plots...")
 
-                    ice_display = PartialDependenceDisplay.from_estimator(
-                        estimator=estimator,
-                        X=X_pdp,
-                        features=ice_features,
-                        kind="individual",
-                        centered=False,
-                        **common_parameters
-                    )
+                    ice_display = display_from(ice_features, kind="individual")
                     ice_display.figure_.suptitle(
                         f"Individual Conditional Expectation (ICE){title_class}",
                         fontsize=16
@@ -269,5 +317,22 @@ def run_pdp_ice(unified_payload, prepared_inputs, output_dir=None, df=None):
                         f"{len(values['grid_values'])} grid points, "
                         f"{len(values['individual_predictions'])} individual curves"
                     )
+
+                # Evaluation inputs (--evaluate, global scope): PDP and ICE of every
+                # feature, from the single computation above (not in the json/plots)
+                if evaluate:
+                    save_record(output_dir, f"pdp_ice_{current_target}{suffix}", {
+                        "method": "PDP/ICE",
+                        "target": current_target,
+                        "explained_class": explained_class,
+                        "class_index": class_idx,
+                        "feature_names": list(feature_names),
+                        # One entry per feature (in feature_names order); the grid
+                        # can have fewer points for a feature with few distinct values
+                        "grid_values": [pd_results[j]["grid_values"][0] for j in computed],
+                        "average": [pd_results[j]["average"][target_idx] for j in computed],
+                        "individual": [pd_results[j]["individual"][target_idx] for j in computed],
+                        "seconds": pd_seconds,
+                    })
             print("\n[OK] PDP / ICE explanation completed.")
     return pdp_ice_explanations

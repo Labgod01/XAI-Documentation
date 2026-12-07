@@ -1,5 +1,5 @@
 from multi_output import as_target_list, describe_problem, per_target
-
+import numpy as np
 
 def extract_metadata(
     df,
@@ -158,4 +158,34 @@ def build_unified_payload(
     }
 
     return unified_payload
+
+def select_eval_instances(n_rows, query_index, target_known=None, n_instances=30,
+                          test_start=None, random_state=42):
+    """
+    Rows explained for the evaluation: the query instance first, then
+    n_instances - 1 random rows with a true target value.
+
+    test_start: first row of the user's own test set (rows the model was not
+    trained on). None -> every row with a true target value is a candidate.
+    """
+    rows = np.arange(n_rows)
+    known = (np.ones(n_rows, dtype=bool) if target_known is None
+             else np.asarray(target_known, dtype=bool))
+
+    # 1. Candidates: rows with a true target value (and in the test set, if given)
+    candidates = rows[known]
+    if test_start is not None:
+        candidates = candidates[candidates >= test_start]
+        if query_index < test_start:
+            print(f"Warning: the query instance ({query_index}) is before the test set "
+                  f"(row {test_start}): the model may have been trained on it.")
+
+    # 2. The query instance is added separately, as the first one
+    candidates = candidates[candidates != query_index]
+
+    # 3. n_instances - 1 random candidates (fewer if there are not enough)
+    rng = np.random.default_rng(random_state)
+    size = min(n_instances - 1, len(candidates))
+    others = np.sort(rng.choice(candidates, size=size, replace=False))
+    return np.concatenate([[query_index], others]).astype(int)
 

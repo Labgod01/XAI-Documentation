@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import json
 from pathlib import Path
 from anchor import anchor_tabular
+from evaluation_inputs import timed, save_record
 
 def run_anchors(unified_payload, prepared_inputs, output_dir=None, df=None):
     """Generate Anchors explanations for the active target."""
@@ -17,7 +18,8 @@ def run_anchors(unified_payload, prepared_inputs, output_dir=None, df=None):
     metadata = prepared_inputs["metadata"]
     current_target = metadata["active_target"]
     scope = unified_payload["scope"] 
-    # targets = metadata.get("targets", [current_target])
+    # Multi-target: main.py runs this method once per target, on a single-target
+    # view of the model (multi_output.make_target_view)
     targets = [current_target]
 
     if df is None:
@@ -108,15 +110,22 @@ def run_anchors(unified_payload, prepared_inputs, output_dir=None, df=None):
                 categorical_names=categorical_names
             )
 
-            # Make Anchors reproducible (the library uses the global np.random state)
-            np.random.seed(unified_payload["metadata"]["random_state"])
+            random_state = unified_payload["metadata"]["random_state"]
 
-            exp = explainer.explain_instance(
-                data_row=to_positions(np.asarray(x_1d).reshape(1, -1))[0],
-                classifier_fn=predict_fn,
-                threshold=0.95,
-                verbose=True
-            )
+            def explain_row(row, verbose=False):
+                """Anchor of one instance with the framework's settings. The seed is
+                reset first (the library uses the global np.random state), so every
+                instance is explained exactly as the query instance."""
+                np.random.seed(random_state)
+                return explainer.explain_instance(
+                    data_row=to_positions(np.asarray(row).reshape(1, -1))[0],
+                    classifier_fn=predict_fn,
+                    threshold=0.95,
+                    verbose=verbose,
+                )
+
+            # Query instance: the explanation shown to the user, timed
+            exp, query_seconds = timed(explain_row, x_1d, verbose=True)
 
             # Extract raw Anchors values
             anchor_names = exp.names()
@@ -208,5 +217,38 @@ def run_anchors(unified_payload, prepared_inputs, output_dir=None, df=None):
             fig.savefig(plots_dir / f"anchors_{current_target}.png",
                         dpi=300, bbox_inches="tight")
             plt.close(fig)
+
+            # Evaluation instances (--evaluate): the query instance first (its
+            # anchor reused), then the others one at a time, timed
+            eval_idx = prepared_inputs.get("eval_instance_idx")
+            if eval_idx is not None:
+                rules = [anchor_names]
+                predictions = [anchor_raw["prediction"]]
+                own_precision = [anchor_precision]
+                own_coverage = [anchor_coverage]
+                seconds = [query_seconds]
+
+                for row in X_np[eval_idx[1:]]:
+                    row_exp, sec = timed(explain_row, row)
+                    rules.append(row_exp.names())
+                    # The class the anchor explains: the model's prediction for the row
+                    predictions.append(
+                        model.predict(pd.DataFrame([row], columns=feature_names))[0]
+                    )
+                    own_precision.append(float(row_exp.precision()))
+                    own_coverage.append(float(row_exp.coverage()))
+                    seconds.append(sec)
+
+                save_record(output_dir, f"anchors_{current_target}", {
+                    "method": "Anchors",
+                    "target": current_target,
+                    "feature_names": list(feature_names),      # to parse the rules
+                    "instance_idx": np.asarray(eval_idx),
+                    "rules": rules,                            # per instance: list of conditions
+                    "predictions": np.asarray(predictions),    # (n,) class each anchor explains
+                    "own_precision": np.array(own_precision),  # Anchors' own estimates,
+                    "own_coverage": np.array(own_coverage),    # for comparison only
+                    "seconds": np.array(seconds),              # (n,)
+                })
 
     return anchors_explanations

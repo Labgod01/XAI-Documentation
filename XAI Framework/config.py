@@ -96,7 +96,16 @@ immutable_features = []
 # Features shown in the plots, e.g. ["age", "income"].
 # None -> the 6 most important features (PDP/ICE), the first 3 features (ALE).
 # Used by: PDP/ICE, ALE.
-features_to_plot = None
+
+# features_to_plot = None
+features_to_plot = ["feature_0", "feature_1", "feature_2", "feature_3",
+                    "feature_4", "feature_5", "feature_6", "feature_7"]
+
+# How many features the LIME plot shows: the ones with the largest |weight|.
+# The explanation (raw results, evaluation) always has all the features.
+# None -> all features.
+# Used by: LIME.
+lime_plot_top_k = 5
 
 # Metric used to measure how much the score drops when a feature is shuffled,
 # e.g. "accuracy", "f1", "r2", "neg_mean_squared_error".
@@ -155,3 +164,36 @@ torch_output_type = "auto"
 # Class labels in the order of the network outputs, e.g. [0, 1] or ["no", "yes"].
 # None -> 0 .. n_classes-1
 torch_class_labels = None
+
+
+# =========================================================================== #
+#  Evaluation of the explanations (only with --evaluate)
+# =========================================================================== #
+# Also produce the explanations the evaluation metrics need.   [CLI --evaluate]
+evaluate = False
+
+# Instances explained for the evaluation; the query instance is the first of them.
+eval_n_instances = 30
+
+# First row of your own test set, i.e. rows the model was NOT trained on.
+# None -> the instances are drawn from all rows with a true target value.
+eval_test_start = None
+
+# Max-Sensitivity: perturbed points per instance, and neighbourhood radius
+# (in standard deviations of each feature).
+eval_max_sens_samples = 50
+eval_max_sens_radius = 0.1
+
+# VSI: explanations of the same instance, with seeds random_state, random_state + 1, ...
+eval_vsi_runs = 10
+
+# VSI: how many of the most important features are compared between the runs.
+# The main result uses 5, the number of features in the LIME plot (lime_plot_top_k).
+eval_vsi_top_p = [3, 5]
+
+# Feature Agreement: how many of the most important features two methods must share.
+eval_fa_top_k = 3
+
+# Effective Complexity: tolerance eps as fractions of the range of the explained
+# output (max - min on the training rows); the main result uses the middle one.
+eval_ec_eps_fractions = [0.01, 0.05, 0.10]

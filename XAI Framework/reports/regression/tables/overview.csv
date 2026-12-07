@@ -1,0 +1,298 @@
+target,category,method,record,metric,label,direction,status,median,q1,q3,n,n_items,note
+target,Ground truth,LIME,lime_target,nmae,NMAE,↓,ok,0.1107673223302661,0.07909215277573631,0.1489262324811026,30.0,30.0,
+target,Ground truth,LIME,lime_target,krc,KRC,↑,ok,0.3928571428571428,0.1428571428571428,0.5714285714285714,30.0,30.0,
+target,Fidelity,LIME,lime_target,infidelity,Infidelity,↓,ok,382.3241098290092,171.80734109651027,606.1624275204199,30.0,30.0,
+target,Fidelity,LIME,lime_target,aopcr_positive,AOPCR +,↑,ok,19.044477952102405,-4.004863053475887,94.72590840514131,30.0,30.0,
+target,Fidelity,LIME,lime_target,aopcr_negative,AOPCR −,↓,ok,-64.97533678277966,-114.25577363995556,-3.7132425780473532,30.0,30.0,
+target,Fidelity,LIME,lime_target,sensitivity_n_mean,Sensitivity-n (mean),↑,ok,0.9297220729681694,0.8801784569282052,0.9605689310997346,30.0,30.0,
+target,Fidelity,LIME,lime_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,ok,1449.8054505078596,460.4355858858634,3131.6887729387277,30.0,30.0,
+target,Fidelity,LIME,lime_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,LIME,lime_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,LIME,lime_target,max_sensitivity,Max-Sensitivity,↓,ok,0.19878511784077096,0.03444556797468368,0.6423609752944294,30.0,30.0,
+target,Robustness,LIME,lime_target,vsi_top3,VSI top-3 (%),↑,ok,100.0,77.03703703703704,100.0,30.0,30.0,
+target,Robustness,LIME,lime_target,vsi_top5,VSI top-5 (%),↑,ok,91.33333333333333,86.1111111111111,100.0,30.0,30.0,
+target,Complexity,LIME,lime_target,sparsity_gini,Sparsity (Gini),↑,ok,0.5698905934443232,0.4816167205275528,0.6465872084488917,30.0,30.0,
+target,Complexity,LIME,lime_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,ok,3.0,2.0,3.0,30.0,30.0,
+target,Counterfactuals,LIME,lime_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,LIME,lime_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,LIME,lime_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,LIME,lime_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,LIME,lime_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,LIME,lime_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,LIME,lime_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,LIME,lime_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,LIME,lime_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,LIME,lime_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,LIME,lime_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,LIME,lime_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,LIME,lime_target,runtime_seconds,Runtime (s),↓,ok,0.10828949999995524,0.08365657499234655,0.12111547500171578,30.0,30.0,
+target,Ground truth,TreeSHAP,treeshap_local_target,nmae,NMAE,↓,ok,0.1197612186569807,0.07484537720228628,0.15969218614885078,30.0,30.0,
+target,Ground truth,TreeSHAP,treeshap_local_target,krc,KRC,↑,ok,0.3214285714285714,0.08928571428571425,0.5,30.0,30.0,
+target,Fidelity,TreeSHAP,treeshap_local_target,infidelity,Infidelity,↓,ok,119.55863513244728,82.22832541636137,171.69697046741516,30.0,30.0,
+target,Fidelity,TreeSHAP,treeshap_local_target,aopcr_positive,AOPCR +,↑,ok,21.90150890874299,-1.9909189600707469,94.95637535931259,30.0,30.0,
+target,Fidelity,TreeSHAP,treeshap_local_target,aopcr_negative,AOPCR −,↓,ok,-62.862646805647096,-115.46640979950463,-7.285487699632808,30.0,30.0,
+target,Fidelity,TreeSHAP,treeshap_local_target,sensitivity_n_mean,Sensitivity-n (mean),↑,ok,0.9655384207558688,0.9590012523506075,0.9868476591943927,30.0,30.0,
+target,Fidelity,TreeSHAP,treeshap_local_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,TreeSHAP,treeshap_local_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,TreeSHAP,treeshap_local_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,TreeSHAP,treeshap_local_target,max_sensitivity,Max-Sensitivity,↓,ok,0.14242818682320055,0.0966024239741661,0.2068967967516125,30.0,30.0,
+target,Robustness,TreeSHAP,treeshap_local_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,TreeSHAP,treeshap_local_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,TreeSHAP,treeshap_local_target,sparsity_gini,Sparsity (Gini),↑,ok,0.5808459726200601,0.5192530818324348,0.6714762909091304,30.0,30.0,
+target,Complexity,TreeSHAP,treeshap_local_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,ok,2.0,2.0,3.0,30.0,30.0,
+target,Counterfactuals,TreeSHAP,treeshap_local_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP,treeshap_local_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP,treeshap_local_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP,treeshap_local_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP,treeshap_local_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,TreeSHAP,treeshap_local_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP,treeshap_local_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP,treeshap_local_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP,treeshap_local_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP,treeshap_local_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,TreeSHAP,treeshap_local_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,TreeSHAP,treeshap_local_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,TreeSHAP,treeshap_local_target,runtime_seconds,Runtime (s),↓,ok,0.00717090000398455,0.007086074994731375,0.0073679999986779,30.0,30.0,
+target,Ground truth,KernelSHAP,kernel_shap_local_target,nmae,NMAE,↓,ok,0.12039051017670335,0.071102741130386,0.15759944988273206,30.0,30.0,
+target,Ground truth,KernelSHAP,kernel_shap_local_target,krc,KRC,↑,ok,0.3571428571428571,0.08928571428571425,0.4285714285714285,30.0,30.0,
+target,Fidelity,KernelSHAP,kernel_shap_local_target,infidelity,Infidelity,↓,ok,89.35790651398631,53.139753327616475,134.67020950092262,30.0,30.0,
+target,Fidelity,KernelSHAP,kernel_shap_local_target,aopcr_positive,AOPCR +,↑,ok,19.846496259851428,-2.073984822000801,94.78340135279116,30.0,30.0,
+target,Fidelity,KernelSHAP,kernel_shap_local_target,aopcr_negative,AOPCR −,↓,ok,-64.10991642887768,-115.92819144111157,-3.54322037695328,30.0,30.0,
+target,Fidelity,KernelSHAP,kernel_shap_local_target,sensitivity_n_mean,Sensitivity-n (mean),↑,ok,0.9780484181940319,0.953457203453506,0.988799917251696,30.0,30.0,
+target,Fidelity,KernelSHAP,kernel_shap_local_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,KernelSHAP,kernel_shap_local_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,KernelSHAP,kernel_shap_local_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,KernelSHAP,kernel_shap_local_target,max_sensitivity,Max-Sensitivity,↓,ok,0.12703539265573535,0.09679073642262807,0.25747142541365353,30.0,30.0,
+target,Robustness,KernelSHAP,kernel_shap_local_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,exact KernelSHAP (few features): deterministic
+target,Robustness,KernelSHAP,kernel_shap_local_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,exact KernelSHAP (few features): deterministic
+target,Complexity,KernelSHAP,kernel_shap_local_target,sparsity_gini,Sparsity (Gini),↑,ok,0.5944846838169044,0.5183853004963468,0.6936331454978245,30.0,30.0,
+target,Complexity,KernelSHAP,kernel_shap_local_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,ok,2.5,2.0,3.0,30.0,30.0,
+target,Counterfactuals,KernelSHAP,kernel_shap_local_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP,kernel_shap_local_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP,kernel_shap_local_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP,kernel_shap_local_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP,kernel_shap_local_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,KernelSHAP,kernel_shap_local_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP,kernel_shap_local_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP,kernel_shap_local_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP,kernel_shap_local_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP,kernel_shap_local_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,KernelSHAP,kernel_shap_local_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,KernelSHAP,kernel_shap_local_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,KernelSHAP,kernel_shap_local_target,runtime_seconds,Runtime (s),↓,ok,0.15884119999827812,0.1546698499951162,0.16539615000147018,30.0,30.0,
+target,Ground truth,IG,integrated_gradients_target,nmae,NMAE,↓,ok,0.12805334406433483,0.09278992795403292,0.15126226840698204,30.0,30.0,
+target,Ground truth,IG,integrated_gradients_target,krc,KRC,↑,ok,0.1785714285714285,0.0,0.3571428571428571,30.0,30.0,
+target,Fidelity,IG,integrated_gradients_target,infidelity,Infidelity,↓,ok,105.24294961417971,72.66278002791834,201.39639317189435,30.0,30.0,
+target,Fidelity,IG,integrated_gradients_target,aopcr_positive,AOPCR +,↑,ok,41.97629555940628,-1.791779834032062,111.54600376248361,30.0,30.0,
+target,Fidelity,IG,integrated_gradients_target,aopcr_negative,AOPCR −,↓,ok,-85.25900322198868,-131.51138330698012,-9.059616141915322,30.0,30.0,
+target,Fidelity,IG,integrated_gradients_target,sensitivity_n_mean,Sensitivity-n (mean),↑,ok,0.9869896582848461,0.9685636292662652,0.9908105422886311,30.0,30.0,
+target,Fidelity,IG,integrated_gradients_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,IG,integrated_gradients_target,surrogate_r2,Surrogate R²,↑,ok,0.7929854262328067,0.7929854262328067,0.7929854262328067,1.0,1.0,
+target,Fidelity,IG,integrated_gradients_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,other task type
+target,Robustness,IG,integrated_gradients_target,max_sensitivity,Max-Sensitivity,↓,ok,0.12838146025550995,0.09883071861021435,0.14098302601916526,30.0,30.0,
+target,Robustness,IG,integrated_gradients_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,IG,integrated_gradients_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,IG,integrated_gradients_target,sparsity_gini,Sparsity (Gini),↑,ok,0.5028048068438322,0.43555706672835925,0.5609413719241434,30.0,30.0,
+target,Complexity,IG,integrated_gradients_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,ok,5.0,4.0,6.0,30.0,30.0,
+target,Counterfactuals,IG,integrated_gradients_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG,integrated_gradients_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG,integrated_gradients_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG,integrated_gradients_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,IG,integrated_gradients_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,IG,integrated_gradients_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,IG,integrated_gradients_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,IG,integrated_gradients_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,IG,integrated_gradients_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,IG,integrated_gradients_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,IG,integrated_gradients_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,IG,integrated_gradients_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,IG,integrated_gradients_target,runtime_seconds,Runtime (s),↓,ok,0.01499539999349505,0.0132560499987448,0.016764224998041675,30.0,30.0,
+target,Ground truth,TreeSHAP global,treeshap_global_target,nmae,NMAE,↓,ok,0.0480680563561636,0.0480680563561636,0.0480680563561636,1.0,1.0,
+target,Ground truth,TreeSHAP global,treeshap_global_target,krc,KRC,↑,ok,0.8571428571428571,0.8571428571428571,0.8571428571428571,1.0,1.0,
+target,Fidelity,TreeSHAP global,treeshap_global_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,TreeSHAP global,treeshap_global_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,TreeSHAP global,treeshap_global_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,TreeSHAP global,treeshap_global_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,TreeSHAP global,treeshap_global_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,TreeSHAP global,treeshap_global_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,TreeSHAP global,treeshap_global_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,TreeSHAP global,treeshap_global_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,TreeSHAP global,treeshap_global_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,TreeSHAP global,treeshap_global_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,TreeSHAP global,treeshap_global_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,see the local version
+target,Complexity,TreeSHAP global,treeshap_global_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,TreeSHAP global,treeshap_global_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP global,treeshap_global_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP global,treeshap_global_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP global,treeshap_global_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,TreeSHAP global,treeshap_global_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,TreeSHAP global,treeshap_global_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP global,treeshap_global_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP global,treeshap_global_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP global,treeshap_global_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,TreeSHAP global,treeshap_global_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,TreeSHAP global,treeshap_global_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,TreeSHAP global,treeshap_global_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,TreeSHAP global,treeshap_global_target,runtime_seconds,Runtime (s),↓,ok,4.364438400007202,4.364438400007202,4.364438400007202,1.0,1.0,
+target,Ground truth,KernelSHAP global,kernel_shap_global_target,nmae,NMAE,↓,ok,0.0483540245023763,0.0483540245023763,0.0483540245023763,1.0,1.0,
+target,Ground truth,KernelSHAP global,kernel_shap_global_target,krc,KRC,↑,ok,0.8571428571428571,0.8571428571428571,0.8571428571428571,1.0,1.0,
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,KernelSHAP global,kernel_shap_global_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,KernelSHAP global,kernel_shap_global_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,KernelSHAP global,kernel_shap_global_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,KernelSHAP global,kernel_shap_global_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,KernelSHAP global,kernel_shap_global_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,see the local version
+target,Complexity,KernelSHAP global,kernel_shap_global_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,KernelSHAP global,kernel_shap_global_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP global,kernel_shap_global_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP global,kernel_shap_global_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP global,kernel_shap_global_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,KernelSHAP global,kernel_shap_global_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,KernelSHAP global,kernel_shap_global_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP global,kernel_shap_global_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP global,kernel_shap_global_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP global,kernel_shap_global_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,KernelSHAP global,kernel_shap_global_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,KernelSHAP global,kernel_shap_global_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,KernelSHAP global,kernel_shap_global_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,KernelSHAP global,kernel_shap_global_target,runtime_seconds,Runtime (s),↓,ok,121.55744580000464,121.55744580000464,121.55744580000464,1.0,1.0,
+target,Ground truth,IG global,integrated_gradients_global_target,nmae,NMAE,↓,ok,0.0840873058386439,0.0840873058386439,0.0840873058386439,1.0,1.0,
+target,Ground truth,IG global,integrated_gradients_global_target,krc,KRC,↑,ok,0.8571428571428571,0.8571428571428571,0.8571428571428571,1.0,1.0,
+target,Fidelity,IG global,integrated_gradients_global_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,IG global,integrated_gradients_global_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,IG global,integrated_gradients_global_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,IG global,integrated_gradients_global_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,IG global,integrated_gradients_global_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,IG global,integrated_gradients_global_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,IG global,integrated_gradients_global_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,IG global,integrated_gradients_global_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,IG global,integrated_gradients_global_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,IG global,integrated_gradients_global_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,IG global,integrated_gradients_global_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,see the local version
+target,Complexity,IG global,integrated_gradients_global_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,IG global,integrated_gradients_global_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG global,integrated_gradients_global_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG global,integrated_gradients_global_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,IG global,integrated_gradients_global_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,IG global,integrated_gradients_global_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,IG global,integrated_gradients_global_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,IG global,integrated_gradients_global_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,IG global,integrated_gradients_global_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,IG global,integrated_gradients_global_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,IG global,integrated_gradients_global_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,IG global,integrated_gradients_global_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,IG global,integrated_gradients_global_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,IG global,integrated_gradients_global_target,runtime_seconds,Runtime (s),↓,ok,0.2503411999932723,0.2503411999932723,0.2503411999932723,1.0,1.0,
+target,Ground truth,PFI,pfi_target,nmae,NMAE,↓,ok,0.0133381156037838,0.0133381156037838,0.0133381156037838,1.0,1.0,
+target,Ground truth,PFI,pfi_target,krc,KRC,↑,ok,0.8571428571428571,0.8571428571428571,0.8571428571428571,1.0,1.0,
+target,Fidelity,PFI,pfi_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,PFI,pfi_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,PFI,pfi_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,PFI,pfi_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,PFI,pfi_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,PFI,pfi_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,PFI,pfi_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,PFI,pfi_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,PFI,pfi_target,vsi_top3,VSI top-3 (%),↑,ok,100.0,100.0,100.0,1.0,1.0,
+target,Robustness,PFI,pfi_target,vsi_top5,VSI top-5 (%),↑,ok,100.0,100.0,100.0,1.0,1.0,
+target,Complexity,PFI,pfi_target,sparsity_gini,Sparsity (Gini),↑,ok,0.7181553960236253,0.7181553960236253,0.7181553960236253,1.0,1.0,
+target,Complexity,PFI,pfi_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,PFI,pfi_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PFI,pfi_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PFI,pfi_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PFI,pfi_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,PFI,pfi_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,PFI,pfi_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,PFI,pfi_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,PFI,pfi_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,PFI,pfi_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,PFI,pfi_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,PFI,pfi_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,PFI,pfi_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,PFI,pfi_target,runtime_seconds,Runtime (s),↓,ok,17.166578500007745,17.166578500007745,17.166578500007745,1.0,1.0,
+target,Ground truth,PDP/ICE,pdp_ice_target,nmae,NMAE,↓,ok,0.0343148426995926,0.0343148426995926,0.0343148426995926,1.0,1.0,
+target,Ground truth,PDP/ICE,pdp_ice_target,krc,KRC,↑,ok,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,1.0,
+target,Fidelity,PDP/ICE,pdp_ice_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,PDP/ICE,pdp_ice_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,PDP/ICE,pdp_ice_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,PDP/ICE,pdp_ice_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,PDP/ICE,pdp_ice_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,PDP/ICE,pdp_ice_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,PDP/ICE,pdp_ice_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,PDP/ICE,pdp_ice_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,PDP/ICE,pdp_ice_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,PDP/ICE,pdp_ice_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,PDP/ICE,pdp_ice_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,no attribution vector
+target,Complexity,PDP/ICE,pdp_ice_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,PDP/ICE,pdp_ice_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PDP/ICE,pdp_ice_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PDP/ICE,pdp_ice_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,PDP/ICE,pdp_ice_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,PDP/ICE,pdp_ice_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,PDP/ICE,pdp_ice_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,PDP/ICE,pdp_ice_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,PDP/ICE,pdp_ice_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,PDP/ICE,pdp_ice_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,PDP/ICE,pdp_ice_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,PDP/ICE,pdp_ice_target,ice_heterogeneity,ICE heterogeneity R_L2,—,ok,65.72858901017686,16.791554085478353,115.51124871100036,8.0,8.0,
+target,Heterogeneity,PDP/ICE,pdp_ice_target,ice_heterogeneity_share,ICE heterogeneity share,—,ok,0.2138738861700786,0.10688570097163917,0.48367953262834995,8.0,8.0,
+target,Cost,PDP/ICE,pdp_ice_target,runtime_seconds,Runtime (s),↓,ok,4.737975800002459,4.737975800002459,4.737975800002459,1.0,1.0,
+target,Ground truth,ALE,ale_target,nmae,NMAE,↓,ok,0.059065390447248,0.059065390447248,0.059065390447248,1.0,1.0,
+target,Ground truth,ALE,ale_target,krc,KRC,↑,ok,0.9285714285714286,0.9285714285714286,0.9285714285714286,1.0,1.0,
+target,Fidelity,ALE,ale_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,ALE,ale_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,ALE,ale_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,ALE,ale_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,ALE,ale_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,ALE,ale_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,ALE,ale_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,ALE,ale_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,ALE,ale_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,ALE,ale_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,ALE,ale_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,no attribution vector
+target,Complexity,ALE,ale_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,ALE,ale_target,validity,Validity,↑,n/a,,,,,,DiCE only
+target,Counterfactuals,ALE,ale_target,proximity_continuous,Proximity (continuous),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,ALE,ale_target,proximity_categorical,Proximity (categorical),↑,n/a,,,,,,DiCE only
+target,Counterfactuals,ALE,ale_target,cf_sparsity,CF Sparsity (# changed),↓,n/a,,,,,,DiCE only
+target,Counterfactuals,ALE,ale_target,justification,Justification,↑,n/a,,,,,,DiCE only
+target,Anchors,ALE,ale_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,ALE,ale_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,ALE,ale_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,ALE,ale_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,ALE,ale_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,ALE,ale_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,ALE,ale_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,ALE,ale_target,runtime_seconds,Runtime (s),↓,ok,0.6764922000002116,0.6764922000002116,0.6764922000002116,1.0,1.0,
+target,Ground truth,DiCE,counterfactuals_target,nmae,NMAE,↓,n/a,,,,,,no feature importance
+target,Ground truth,DiCE,counterfactuals_target,krc,KRC,↑,n/a,,,,,,no feature importance
+target,Fidelity,DiCE,counterfactuals_target,infidelity,Infidelity,↓,n/a,,,,,,needs local attributions
+target,Fidelity,DiCE,counterfactuals_target,aopcr_positive,AOPCR +,↑,n/a,,,,,,needs local attributions
+target,Fidelity,DiCE,counterfactuals_target,aopcr_negative,AOPCR −,↓,n/a,,,,,,needs local attributions
+target,Fidelity,DiCE,counterfactuals_target,sensitivity_n_mean,Sensitivity-n (mean),↑,n/a,,,,,,needs local attributions
+target,Fidelity,DiCE,counterfactuals_target,neighbourhood_fidelity,Neighbourhood Fidelity,↓,n/a,,,,,,LIME only: needs its local model g
+target,Fidelity,DiCE,counterfactuals_target,surrogate_r2,Surrogate R²,↑,n/a,,,,,,IG only
+target,Fidelity,DiCE,counterfactuals_target,surrogate_agreement,Surrogate agreement,↑,n/a,,,,,,IG only
+target,Robustness,DiCE,counterfactuals_target,max_sensitivity,Max-Sensitivity,↓,n/a,,,,,,needs local attributions
+target,Robustness,DiCE,counterfactuals_target,vsi_top3,VSI top-3 (%),↑,n/a,,,,,,deterministic
+target,Robustness,DiCE,counterfactuals_target,vsi_top5,VSI top-5 (%),↑,n/a,,,,,,deterministic
+target,Complexity,DiCE,counterfactuals_target,sparsity_gini,Sparsity (Gini),↑,n/a,,,,,,no attribution vector
+target,Complexity,DiCE,counterfactuals_target,effective_complexity_eps5,Effective Complexity (ε=5%),↓,n/a,,,,,,needs local attributions
+target,Counterfactuals,DiCE,counterfactuals_target,validity,Validity,↑,ok,1.0,1.0,1.0,30.0,30.0,
+target,Counterfactuals,DiCE,counterfactuals_target,proximity_continuous,Proximity (continuous),↑,ok,-0.41963999911498095,-0.49296152246523767,-0.3361385959615404,30.0,30.0,
+target,Counterfactuals,DiCE,counterfactuals_target,proximity_categorical,Proximity (categorical),↑,all NaN,,,,0.0,30.0,30 of 30 NaN: no categorical features
+target,Counterfactuals,DiCE,counterfactuals_target,cf_sparsity,CF Sparsity (# changed),↓,ok,1.3333333333333333,1.3333333333333333,1.3333333333333333,30.0,30.0,
+target,Counterfactuals,DiCE,counterfactuals_target,justification,Justification,↑,ok,1.0,1.0,1.0,30.0,30.0,
+target,Anchors,DiCE,counterfactuals_target,anchors_precision,Precision (test),↑,n/a,,,,,,Anchors only
+target,Anchors,DiCE,counterfactuals_target,anchors_coverage,Coverage (test),↑,n/a,,,,,,Anchors only
+target,Anchors,DiCE,counterfactuals_target,average_rule_length,Rule length,↓,n/a,,,,,,Anchors only
+target,Anchors,DiCE,counterfactuals_target,anchors_own_precision,Precision (own estimate),↑,n/a,,,,,,Anchors only
+target,Anchors,DiCE,counterfactuals_target,anchors_own_coverage,Coverage (own estimate),↑,n/a,,,,,,Anchors only
+target,Heterogeneity,DiCE,counterfactuals_target,ice_heterogeneity,ICE heterogeneity R_L2,—,n/a,,,,,,needs ICE curves
+target,Heterogeneity,DiCE,counterfactuals_target,ice_heterogeneity_share,ICE heterogeneity share,—,n/a,,,,,,needs ICE curves
+target,Cost,DiCE,counterfactuals_target,runtime_seconds,Runtime (s),↓,ok,1.00616849999642,0.7443648499975097,1.130049199997302,30.0,30.0,

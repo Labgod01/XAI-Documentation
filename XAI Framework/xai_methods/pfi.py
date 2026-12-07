@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import json
 from pathlib import Path
 from sklearn.inspection import permutation_importance
+import config
+from evaluation_inputs import timed, save_record
 
 
 def run_pfi(unified_payload, prepared_inputs, output_dir=None, df=None):
@@ -16,7 +18,8 @@ def run_pfi(unified_payload, prepared_inputs, output_dir=None, df=None):
     metadata = prepared_inputs["metadata"]
     current_target = metadata["active_target"]
     scope = unified_payload["scope"] 
-    # targets = metadata.get("targets", [current_target])
+    # Multi-target: main.py runs this method once per target, on a single-target
+    # view of the model (multi_output.make_target_view)
     targets = [current_target]
 
     if df is None:
@@ -84,18 +87,27 @@ def run_pfi(unified_payload, prepared_inputs, output_dir=None, df=None):
                 print(f"PFI: using the {n_rows} of {len(df)} rows that have a "
                       f"true value of '{current_target}'.")
 
-            # Compute Permutation Feature Importance
-            pfi_result = permutation_importance(
-                estimator=model,
-                X=df.loc[rows, feature_names],
-                y=df.loc[rows, current_target].values,
-                scoring=active_scoring,
-                n_repeats=10,
-                random_state=unified_payload["metadata"]["random_state"],
-                # torch already uses several threads; separate worker processes
-                # would each have to load torch and copy the network
-                n_jobs=1 if getattr(model, "is_torch_wrapper", False) else -1
-            )
+            X_pfi = df.loc[rows, feature_names]
+            y_pfi = df.loc[rows, current_target].values
+            random_state = unified_payload["metadata"]["random_state"]
+
+            def pfi_run(seed):
+                """Permutation Feature Importance with the framework's settings;
+                the seed decides how the columns are shuffled."""
+                return permutation_importance(
+                    estimator=model,
+                    X=X_pfi,
+                    y=y_pfi,
+                    scoring=active_scoring,
+                    n_repeats=10,
+                    random_state=seed,
+                    # torch already uses several threads; separate worker processes
+                    # would each have to load torch and copy the network
+                    n_jobs=1 if getattr(model, "is_torch_wrapper", False) else -1
+                )
+
+            # Compute Permutation Feature Importance (the user's run, timed)
+            pfi_result, pfi_seconds = timed(pfi_run, random_state)
 
             # Store explanation object in dictionary
             pfi_explanations[current_target] = pfi_result
@@ -166,5 +178,25 @@ def run_pfi(unified_payload, prepared_inputs, output_dir=None, df=None):
                 zip(sorted_features[:top_k], sorted_means[:top_k], sorted_stds[:top_k]), 1
             ):
                 print(f"{rank:2d}. {name:<25} Mean: {mean_val:.4f} +/- {std_val:.4f}")
+
+            # Evaluation inputs (--evaluate): importance, time and the VSI runs
+            if prepared_inputs.get("eval_instance_idx") is not None:
+                vsi_seeds = [random_state + r for r in range(config.eval_vsi_runs)]
+                # The first seed is the user's run (reused); only the others are new
+                vsi_importance = [pfi_result.importances_mean] + [
+                    pfi_run(seed).importances_mean for seed in vsi_seeds[1:]
+                ]
+
+                save_record(output_dir, f"pfi_{current_target}", {
+                    "method": "PFI",
+                    "target": current_target,
+                    "scoring": active_scoring,                       # same error for NMAE/KRC
+                    "n_rows": n_rows,
+                    "importance": pfi_result.importances_mean,       # (n_features,)
+                    "importance_std": pfi_result.importances_std,    # (n_features,)
+                    "seconds": pfi_seconds,
+                    "vsi_seeds": np.array(vsi_seeds),                # (10,)
+                    "vsi_importance": np.array(vsi_importance),      # (10, n_features)
+                })
 
     return pfi_explanations

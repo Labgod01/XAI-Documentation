@@ -26,12 +26,20 @@ def ice_heterogeneity(ice):
     R_L2 / (N * m) is also returned, to compare features or runs with a
     different N or m (our addition).
 
+    R_L2 also grows with the size of the feature's effect, so the share of the
+    curves' variation that the PDP does not explain is returned too (our
+    addition, unitless). The total sum of squares of the centered curves splits
+    exactly into the PDP part and R_L2:
+           sum_k sum_i ice_c[i, k]^2 = N * sum_k pdp_c[k]^2 + R_L2
+           share = R_L2 / (N * sum_k pdp_c[k]^2 + R_L2)
+
     ice : ICE predictions of one feature, 2D array (N curves, m grid points),
           e.g. sklearn's partial_dependence(..., kind="individual")["individual"][0]
 
     Returns a dict:
       "r_l2" : R_L2 >= 0, as in the paper (squared target units)
       "mean" : R_L2 / (N * m) >= 0
+      "share": in [0, 1] (NaN if the curves are flat: no effect at all)
     Lower = more homogeneous curves, the PDP is more representative;
     0 = no interaction of the feature with the others.
     """
@@ -47,4 +55,8 @@ def ice_heterogeneity(ice):
     # 3. Squared deviations of the curves from the PDP, summed
     r_l2 = float(np.sum((ice_c - pdp_c) ** 2))
 
-    return {"r_l2": r_l2, "mean": r_l2 / (n_curves * n_grid)}
+    # 4. Share of the curves' variation that the PDP does not explain
+    total = n_curves * float(np.sum(pdp_c ** 2)) + r_l2
+    share = r_l2 / total if total > 0 else float("nan")
+
+    return {"r_l2": r_l2, "mean": r_l2 / (n_curves * n_grid), "share": share}

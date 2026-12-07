@@ -20,6 +20,8 @@ from xai_methods.ale import run_ale
 from xai_methods.pfi import run_pfi
 from xai_methods.pdp_ice import run_pdp_ice
 from xai_methods.ig import run_ig
+from pipeline import build_unified_payload, select_eval_instances
+from evaluation import run_evaluation
 
 # key -> (label, function, needs_df). The dict order is the run order.
 # The keys are the same names used in config.xai_methods.
@@ -96,6 +98,11 @@ def parse_args():
                           help="folder for the plots and raw results (default: %(default)s)")
     optional.add_argument("--random-state", type=int, default=config.random_state,
                           help="default: %(default)s")
+    optional.add_argument("--evaluate", action="store_true", default=config.evaluate,
+                          help="also produce the explanations needed to evaluate the methods (slower)")
+    optional.add_argument("--evaluate-only", action="store_true",
+                          help="only compute the evaluation metrics, from the records of an "
+                               "earlier --evaluate run in the same --output-dir (no XAI method runs)")
 
     parser.add_argument("--demo", choices=list(DEMOS),
                         help="run a built-in demo model and dataset instead")
@@ -127,6 +134,10 @@ def parse_args():
         else:
             parser.error("--class-to-explain takes one class (e.g. 2) "
                          "or one target=class pair per target (e.g. risk=2 flag=1)")
+
+    # --evaluate-only reads the records of an earlier --evaluate run
+    if args.evaluate_only:
+        args.evaluate = True
     return args
 
 
@@ -178,7 +189,9 @@ def main():
         print("Mode: custom")
 
     output_dir = args.output_dir
-    clean_output_dir(output_dir)
+    # --evaluate-only keeps the records of the earlier run
+    if not args.evaluate_only:
+        clean_output_dir(output_dir)
 
     # Several target columns (multi-label, multi-output, multi-target
     # regression): every method runs once per target, and every output file
@@ -214,7 +227,20 @@ def main():
             feature_metadata=config.feature_metadata,
             target_known=target_known,
         )
-        prepared.append((active_target, payload, prepare_xai_inputs(payload)))
+        prepared_inputs = prepare_xai_inputs(payload)
+        # Evaluation: the rows every method also explains for the metrics
+        prepared_inputs["eval_instance_idx"] = (
+            select_eval_instances(
+                n_rows=len(df),
+                query_index=args.query_index,
+                target_known=payload.get("target_known"),
+                n_instances=config.eval_n_instances,
+                test_start=config.eval_test_start,
+                random_state=args.random_state,
+            )
+            if args.evaluate else None
+        )
+        prepared.append((active_target, payload, prepared_inputs))
 
     # One class given for every target, but no target has it: most likely a typo
     if (task_type == "classification" and len(targets) > 1
@@ -222,6 +248,21 @@ def main():
         raise ValueError(
             f"class_to_explain={args.class_to_explain!r} is not a class of any target."
         )
+
+    # Settings of the evaluation run: saved by --evaluate, checked by --evaluate-only
+    if args.evaluate:
+        settings = run_settings(args, targets, df, prepared)
+        if args.evaluate_only:
+            check_run_settings(settings, output_dir)
+        else:
+            save_run_settings(settings, output_dir)
+
+    # Evaluation only: no XAI method runs, the saved records are evaluated
+    if args.evaluate_only:
+        print("Evaluation only: the XAI methods are skipped; using the records in "
+              f"{(output_dir / 'evaluation_inputs').resolve()}")
+        run_evaluation(prepared, output_dir)
+        return
 
     failures = []
     for active_target, payload, prepared_inputs in prepared:
@@ -272,6 +313,11 @@ def main():
             status = "FAILED" if result is None else len(result)
             print(f"{METHODS[key][0]} explanations returned: {status}")
 
+    # Stage 2: the metrics, from the records the methods just saved (before
+    # the failure report, which exits: the methods that worked are evaluated)
+    if args.evaluate:
+        run_evaluation(prepared, output_dir)
+
     if failures:
         print(f"\n{len(failures)} method run(s) failed:")
         for active_target, label, error in failures:
@@ -311,9 +357,50 @@ def save_feature_metadata(feature_metadata, df, targets, output_dir):
 def clean_output_dir(output_dir):
     # Only the folders the methods write to: --output-dir may point anywhere
     output_dir = Path(output_dir)
-    for name in ("plots", "raw_results"):
+    for name in ("plots", "raw_results", "evaluation_inputs", "evaluation_results"):
         shutil.rmtree(output_dir / name, ignore_errors=True)
     output_dir.mkdir(parents=True, exist_ok=True)
+
+
+def run_settings(args, targets, df, prepared):
+    """What the records of an --evaluate run depend on: --evaluate-only checks
+    that its own run has the same (same data, model, seed and instances)."""
+    return {
+        "data": args.demo or str(Path(args.data).resolve()),
+        "model": args.demo or str(Path(args.model).resolve()),
+        "targets": [str(t) for t in targets],
+        "n_rows": len(df),
+        "query_index": args.query_index,
+        "random_state": args.random_state,
+        "eval_instance_idx": {
+            str(t): inputs["eval_instance_idx"].tolist() for t, _, inputs in prepared
+        },
+    }
+
+
+def save_run_settings(settings, output_dir):
+    """Stage 1 (--evaluate): saved next to the records."""
+    folder = Path(output_dir) / "evaluation_inputs"
+    folder.mkdir(parents=True, exist_ok=True)
+    with open(folder / "run_settings.json", "w", encoding="utf-8") as f:
+        json.dump(settings, f, indent=4)
+
+
+def check_run_settings(settings, output_dir):
+    """--evaluate-only: the records must come from a run with the same settings."""
+    path = Path(output_dir) / "evaluation_inputs" / "run_settings.json"
+    if not path.exists():
+        raise FileNotFoundError(
+            f"No records of an --evaluate run in {path.parent}: run with --evaluate first."
+        )
+    with open(path, encoding="utf-8") as f:
+        saved = json.load(f)
+    different = [key for key in settings if saved.get(key) != settings[key]]
+    if different:
+        raise ValueError(
+            f"--evaluate-only: the records in {path.parent} come from a run with a different "
+            f"{', '.join(different)}. Use the same arguments as that run."
+        )
 
 if __name__ == "__main__":
     main()

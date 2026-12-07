@@ -4,6 +4,20 @@ import torch.nn as nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
+class ClassificationNN(nn.Module):
+    def __init__(self, input_dim):
+        super().__init__()
+        self.network = nn.Sequential(
+            nn.Linear(input_dim, 32),
+            nn.ReLU(),
+            nn.Linear(32, 16),
+            nn.ReLU(),
+            nn.Linear(16, 1)
+        )
+
+    def forward(self, x):
+        return self.network(x)
+
 def train_classification_nn(df, feature_names, target_col, random_state=42):
     """Train a PyTorch NN Model for classification."""
 
@@ -11,6 +25,10 @@ def train_classification_nn(df, feature_names, target_col, random_state=42):
         raise ValueError(
             "The original DataFrame must be provided to train_classification_nn()."
         )
+
+    # Make the network's training reproducible (random initial weights)
+    torch.manual_seed(random_state)
+    
     # TEST 1: Train a small PyTorch NN for Integrated Gradients
     # Use the existing demo classification dataset
     X = df[feature_names].to_numpy(dtype=np.float32)
@@ -20,28 +38,15 @@ def train_classification_nn(df, feature_names, target_col, random_state=42):
     assert np.isfinite(X).all(), "Features contain NaN or infinite values."
     assert len(np.unique(y)) == 2, "This test requires binary classification."
 
-    # Train/test split
+    # Chronological split (no shuffling): the last 20% of the rows are the
+    # test set, the same rows evaluation.prepare_eval_data treats as unseen
     X_train, X_test, y_train, y_test = train_test_split(
-        X, y, test_size=0.2, random_state=random_state, stratify=y
+        X, y, test_size=0.2, shuffle=False
     )
 
     scaler = StandardScaler()
     X_train_scaled = scaler.fit_transform(X_train).astype(np.float32)
     X_test_scaled = scaler.transform(X_test).astype(np.float32)
-
-    class ClassificationNN(nn.Module):
-        def __init__(self, input_dim):
-            super().__init__()
-            self.network = nn.Sequential(
-                nn.Linear(input_dim, 32),
-                nn.ReLU(),
-                nn.Linear(32, 16),
-                nn.ReLU(),
-                nn.Linear(16, 1)
-            )
-
-        def forward(self, x):
-            return self.network(x)
 
     nn_model = ClassificationNN(X.shape[1])
 

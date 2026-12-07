@@ -14,6 +14,38 @@ from config import ig_global_n_samples, ig_compute_global_importance, ig_global_
 from pathlib import Path
 from captum.attr import IntegratedGradients
 from sklearn.preprocessing import StandardScaler
+from evaluation_inputs import timed, save_record
+from xai_assessment.max_sensitivity import max_sensitivity_points
+
+# Helper 2: Generic tabular PyTorch surrogate
+class TabularSurrogate(nn.Module):
+    def __init__(self, input_dim, output_dim=1,
+                mean=None, std=None):
+        super().__init__()
+
+        self.network = nn.Sequential(
+            nn.Linear(input_dim, 64),
+            nn.ReLU(),
+            nn.Linear(64, 32),
+            nn.ReLU(),
+            nn.Linear(32, output_dim)
+        )
+        if mean is None:
+            mean = np.zeros((1, input_dim), dtype=np.float32)
+        if std is None:
+            std = np.ones((1, input_dim), dtype=np.float32)
+        self.register_buffer(
+            "feature_mean",
+            torch.tensor(mean, dtype=torch.float32)
+        )
+        self.register_buffer(
+            "feature_std",
+            torch.tensor(std, dtype=torch.float32)
+        )
+
+    def forward(self, x):
+        x_scaled = (x - self.feature_mean) / self.feature_std
+        return self.network(x_scaled)
 
 def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
     """Generate Integrated Gradients explanations for the active target."""
@@ -26,8 +58,14 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
     task_type = prepared_inputs["task_type"]
     metadata = prepared_inputs["metadata"]
     current_target = metadata["active_target"]
-    scope = unified_payload["scope"] 
-    # targets = metadata.get("targets", [current_target])
+    scope = unified_payload["scope"]
+
+    # Evaluation (--evaluate): the instances to explain; None -> no evaluation inputs
+    eval_idx = prepared_inputs.get("eval_instance_idx")
+    random_state = unified_payload["metadata"]["random_state"]
+
+    # Multi-target: main.py runs this method once per target, on a single-target
+    # view of the model (multi_output.make_target_view)
     targets = [current_target]
     if df is None:
         raise ValueError(
@@ -61,37 +99,6 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
 
     def is_pytorch_model(model):
         return isinstance(model, torch.nn.Module)
-
-    # Helper 2: Generic tabular PyTorch surrogate
-
-    class TabularSurrogate(nn.Module):
-        def __init__(self, input_dim, output_dim=1,
-                    mean=None, std=None):
-            super().__init__()
-
-            self.network = nn.Sequential(
-                nn.Linear(input_dim, 64),
-                nn.ReLU(),
-                nn.Linear(64, 32),
-                nn.ReLU(),
-                nn.Linear(32, output_dim)
-            )
-            if mean is None:
-                mean = np.zeros((1, input_dim), dtype=np.float32)
-            if std is None:
-                std = np.ones((1, input_dim), dtype=np.float32)
-            self.register_buffer(
-                "feature_mean",
-                torch.tensor(mean, dtype=torch.float32)
-            )
-            self.register_buffer(
-                "feature_std",
-                torch.tensor(std, dtype=torch.float32)
-            )
-
-        def forward(self, x):
-            x_scaled = (x - self.feature_mean) / self.feature_std
-            return self.network(x_scaled)
 
     # Store IG explanation objects and raw values separately
     integrated_gradients_explanations = {}
@@ -226,6 +233,10 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
             else:
                 # Regression
                 output_dim = 1
+
+            # Make the surrogate's training reproducible (random initial weights)
+            torch.manual_seed(config.random_state)
+
             ig_estimator = TabularSurrogate(
                 input_dim=X_surrogate.shape[1],
                 output_dim=output_dim,
@@ -374,17 +385,26 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
                         sign = -1.0 if explained_index == 0 else 1.0
                     else:
                         ig_target = explained_index
-                # 10. Integrated Gradients
 
-                attributions, convergence_delta = (
-                    ig.attribute(
-                        x_tensor,
-                        baselines=baseline_tensor,
-                        target=ig_target,
-                        n_steps=ig_n_steps,
-                        return_convergence_delta=True
-                    )
-                )
+                # Explanation of any rows (raw features), with the same settings as steps 7-10
+                def explain_rows(rows):
+                    """IG attributions of one or more rows, as in steps 7-10."""
+                    X_in = np.asarray(np.atleast_2d(rows), dtype=np.float32)
+                    if is_demo_nn:
+                        X_in = ig_scaler.transform(X_in).astype(np.float32)
+                    X_t = torch.tensor(X_in, dtype=torch.float32)
+                    attr = ig.attribute(X_t, baselines=baseline_tensor.expand_as(X_t),
+                                        target=ig_target, n_steps=ig_n_steps)
+                    return (attr * sign).detach().cpu().numpy()
+                
+                # 10. Integrated Gradients
+                (attributions, convergence_delta), query_seconds = timed(lambda: ig.attribute(
+                    x_tensor,
+                    baselines=baseline_tensor,
+                    target=ig_target,
+                    n_steps=ig_n_steps,
+                    return_convergence_delta=True
+                ))
                 attributions = attributions * sign
                 convergence_delta = convergence_delta * sign
                 # 11. Convert attributions to DataFrame
@@ -471,6 +491,49 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
                 plt.savefig(plots_dir / f"integrated_gradients_{current_target}{suffix}.png", dpi=300)
                 #plt.show()
 
+                # ------------------------- Evaluation inputs (--evaluate) -------------------------
+                if eval_idx is not None:
+                    X_eval = X_np[eval_idx].astype(float)
+
+                    # 1. Query instance (first): the explanation shown above is reused
+                    attributions_eval = [attribution_values]
+                    seconds = [query_seconds]
+
+                    # 2. The other evaluation instances, one at a time, timed
+                    for x in X_eval[1:]:
+                        attr, sec = timed(explain_rows, x)
+                        attributions_eval.append(attr[0])
+                        seconds.append(sec)
+
+                    # 3. Max-Sensitivity: perturbed points around every instance. IG has no
+                    #    randomness, so the 50 points of an instance are explained together
+                    ms_points = np.stack([
+                        max_sensitivity_points(x, X_np, config.eval_max_sens_radius,
+                                               config.eval_max_sens_samples, random_state)
+                        for x in X_eval
+                    ])
+                    ms_attributions = np.stack([explain_rows(points) for points in ms_points])
+
+                    # 4. Save. The metrics must use the output that IG explained (the network,
+                    #    not the original model): the network and how to call it are saved too.
+                    save_record(output_dir, f"integrated_gradients_{current_target}{suffix}", {
+                        "method": "IG",
+                        "target": current_target,
+                        "explained_class": explained_class,
+                        "class_index": explained_index,
+                        "instance_idx": np.asarray(eval_idx),
+                        "attributions": np.array(attributions_eval),   # (30, n_features)
+                        "seconds": np.array(seconds),                  # (30,)
+                        "max_sens_points": ms_points,                  # (30, 50, n_features)
+                        "max_sens_attributions": ms_attributions,      # (30, 50, n_features)
+                        "network": ig_estimator,                       # the network IG explained
+                        "scaler": ig_scaler if is_demo_nn else None,   # demo network: scaled inputs
+                        "output_target": ig_target,                    # output column of the network
+                        "output_sign": sign,                           # -1: class 0 of a one-output network
+                        "using_surrogate": using_surrogate,
+                        "surrogate_classes": list(classes) if using_surrogate and task_type == "classification" else None,  # surrogate outputs, in order
+                    })
+
             # 13b. Global Integrated Gradients Importance
             global_importance_df=None
 
@@ -501,15 +564,28 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
                     if output.shape[-1]>1:
                         global_target=explained_index
 
-                global_attrs=ig.attribute(X_global_tensor,
-                                        baselines=global_baseline,
-                                        target=global_target,
-                                        n_steps=ig_n_steps).detach().cpu().numpy()
+                global_attrs, global_seconds = timed(lambda: ig.attribute(
+                    X_global_tensor,
+                    baselines=global_baseline,
+                    target=global_target,
+                    n_steps=ig_n_steps))
+                global_attrs = global_attrs.detach().cpu().numpy()
 
                 global_importance_df=pd.DataFrame({
                     "feature":feature_names,
                     "mean_absolute_attribution":np.mean(np.abs(global_attrs),axis=0)
                 }).sort_values("mean_absolute_attribution",ascending=False).reset_index(drop=True)
+
+                if eval_idx is not None:
+                    save_record(output_dir, f"integrated_gradients_global_{current_target}{suffix}", {
+                        "method": "IG global",
+                        "target": current_target,
+                        "explained_class": explained_class,
+                        "class_index": explained_index,
+                        "importance": np.mean(np.abs(global_attrs), axis=0),   # (n_features,)
+                        "seconds": global_seconds,
+                        "n_rows": len(X_global),
+                    })
 
                 print("\nGlobal Average Feature Importance:")
                 print(global_importance_df.head(ig_global_top_k).to_string(index=False))
@@ -640,6 +716,7 @@ def run_ig(unified_payload, prepared_inputs, output_dir=None, df=None):
                 "n_steps": ig_n_steps,
                 "using_surrogate": using_surrogate,
                 "ig_model": ig_estimator,
+                "ig_scaler": ig_scaler, 
                 "global_importance": global_importance_df
             }
         print(

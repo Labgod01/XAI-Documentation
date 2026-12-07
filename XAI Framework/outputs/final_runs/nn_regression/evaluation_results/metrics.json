@@ -1,0 +1,682 @@
+{
+    "target": {
+        "ale_target": {
+            "method": "ALE",
+            "runtime_seconds": {
+                "median": 0.0831493000005139,
+                "mean": 0.0831493000005139,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "counterfactuals_target": {
+            "method": "DiCE",
+            "runtime_seconds": {
+                "median": 0.2073311999993166,
+                "mean": 0.2198209766652629,
+                "std": 0.04061982122134488,
+                "n": 30
+            },
+            "validity": {
+                "median": 1.0,
+                "mean": 0.9888888888888888,
+                "std": 0.059835164523716726,
+                "n": 30
+            },
+            "proximity_continuous": {
+                "median": -0.32523195769211155,
+                "mean": -0.3581603263400876,
+                "std": 0.17062756948456223,
+                "n": 30
+            },
+            "proximity_categorical": {
+                "median": null,
+                "mean": null,
+                "std": null,
+                "n": 0
+            },
+            "cf_sparsity": {
+                "median": 1.3333333333333333,
+                "mean": 1.3333333333333335,
+                "std": 0.2854496128592251,
+                "n": 30
+            },
+            "justification": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 30
+            }
+        },
+        "integrated_gradients_global_target": {
+            "method": "IG global",
+            "runtime_seconds": {
+                "median": 0.2798575999913737,
+                "mean": 0.2798575999913737,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "integrated_gradients_target": {
+            "method": "IG",
+            "runtime_seconds": {
+                "median": 0.010062550005386584,
+                "mean": 0.010911356668899922,
+                "std": 0.002954514586519373,
+                "n": 30
+            },
+            "sparsity_gini": {
+                "median": 0.5268307080170831,
+                "mean": 0.539145874482892,
+                "std": 0.09378949503198575,
+                "n": 30
+            },
+            "infidelity": {
+                "median": 19.9572483204768,
+                "mean": 23.93828628245269,
+                "std": 16.69777230588649,
+                "n": 30
+            },
+            "sensitivity_n_1": {
+                "median": 0.997385203689894,
+                "mean": 0.9965975023848608,
+                "std": 0.0035472504216049324,
+                "n": 30
+            },
+            "sensitivity_n_2": {
+                "median": 0.9972441003421033,
+                "mean": 0.9966183445048047,
+                "std": 0.0030111673631678364,
+                "n": 30
+            },
+            "sensitivity_n_3": {
+                "median": 0.997066242388731,
+                "mean": 0.9964337876868948,
+                "std": 0.0031982126951723196,
+                "n": 30
+            },
+            "sensitivity_n_4": {
+                "median": 0.9967830114826699,
+                "mean": 0.9964478577047979,
+                "std": 0.0026998069013904474,
+                "n": 30
+            },
+            "sensitivity_n_5": {
+                "median": 0.9963906817265815,
+                "mean": 0.9960907564686448,
+                "std": 0.002934876709669467,
+                "n": 30
+            },
+            "sensitivity_n_6": {
+                "median": 0.9968929611283158,
+                "mean": 0.9963577170926105,
+                "std": 0.002371984232491675,
+                "n": 30
+            },
+            "sensitivity_n_mean": {
+                "median": 0.9966212873022485,
+                "mean": 0.9964243276404355,
+                "std": 0.002611418900785751,
+                "n": 30
+            },
+            "aopcr_positive": {
+                "median": 48.504580093100664,
+                "mean": 78.82208813956875,
+                "std": 108.11701462584739,
+                "n": 30
+            },
+            "aopcr_negative": {
+                "median": -83.08934163799509,
+                "mean": -84.96932227854059,
+                "std": 94.73983745616863,
+                "n": 30
+            },
+            "effective_complexity_eps1": {
+                "median": 6.0,
+                "mean": 6.433333333333334,
+                "std": 0.4955356249106168,
+                "n": 30
+            },
+            "effective_complexity_eps5": {
+                "median": 4.0,
+                "mean": 4.4,
+                "std": 0.7571877794400365,
+                "n": 30
+            },
+            "effective_complexity_eps10": {
+                "median": 1.0,
+                "mean": 1.5666666666666667,
+                "std": 0.8439325934114775,
+                "n": 30
+            },
+            "max_sensitivity": {
+                "median": 0.11230808418489778,
+                "mean": 0.11614280327118344,
+                "std": 0.05509783301006427,
+                "n": 30
+            },
+            "nmae": {
+                "median": 0.07444554862502994,
+                "mean": 0.0741309605996275,
+                "std": 0.026665531575763755,
+                "n": 30
+            },
+            "krc": {
+                "median": 0.5714285714285714,
+                "mean": 0.5571428571428572,
+                "std": 0.2040408122440814,
+                "n": 30
+            }
+        },
+        "kernel_shap_global_target": {
+            "method": "KernelSHAP global",
+            "runtime_seconds": {
+                "median": 42.86936369999603,
+                "mean": 42.86936369999603,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "kernel_shap_local_target": {
+            "method": "KernelSHAP",
+            "runtime_seconds": {
+                "median": 0.07601800000702497,
+                "mean": 0.0791886300003777,
+                "std": 0.012568384885415344,
+                "n": 30
+            },
+            "sparsity_gini": {
+                "median": 0.5474299116645571,
+                "mean": 0.542908598788506,
+                "std": 0.10066069275290129,
+                "n": 30
+            },
+            "infidelity": {
+                "median": 57.778111063023005,
+                "mean": 65.54859457889962,
+                "std": 29.224795637801236,
+                "n": 30
+            },
+            "sensitivity_n_1": {
+                "median": 0.9904499849264867,
+                "mean": 0.9866285119362123,
+                "std": 0.012366426971864379,
+                "n": 30
+            },
+            "sensitivity_n_2": {
+                "median": 0.990519029510339,
+                "mean": 0.9862602644116095,
+                "std": 0.013134464512128788,
+                "n": 30
+            },
+            "sensitivity_n_3": {
+                "median": 0.989024802710083,
+                "mean": 0.9835143072029325,
+                "std": 0.017322557064629943,
+                "n": 30
+            },
+            "sensitivity_n_4": {
+                "median": 0.9883008327213635,
+                "mean": 0.9852403180239049,
+                "std": 0.013936420840967712,
+                "n": 30
+            },
+            "sensitivity_n_5": {
+                "median": 0.987501317977467,
+                "mean": 0.9840637564511991,
+                "std": 0.014004763032093099,
+                "n": 30
+            },
+            "sensitivity_n_6": {
+                "median": 0.989371076734118,
+                "mean": 0.9846729315621874,
+                "std": 0.014212782970354108,
+                "n": 30
+            },
+            "sensitivity_n_mean": {
+                "median": 0.9892471270242816,
+                "mean": 0.9850633482646742,
+                "std": 0.013510090047979258,
+                "n": 30
+            },
+            "aopcr_positive": {
+                "median": 49.045596593488,
+                "mean": 78.63358522450427,
+                "std": 108.0464982731521,
+                "n": 30
+            },
+            "aopcr_negative": {
+                "median": -80.87592014778406,
+                "mean": -85.23515897189205,
+                "std": 95.21807809402489,
+                "n": 30
+            },
+            "effective_complexity_eps1": {
+                "median": 6.0,
+                "mean": 6.3,
+                "std": 0.5859465277082315,
+                "n": 30
+            },
+            "effective_complexity_eps5": {
+                "median": 4.0,
+                "mean": 4.5,
+                "std": 0.6708203932499369,
+                "n": 30
+            },
+            "effective_complexity_eps10": {
+                "median": 1.0,
+                "mean": 1.6666666666666667,
+                "std": 0.9428090415820632,
+                "n": 30
+            },
+            "max_sensitivity": {
+                "median": 0.09899703556871664,
+                "mean": 0.10214650650732998,
+                "std": 0.045279976890216365,
+                "n": 30
+            },
+            "nmae": {
+                "median": 0.07455917163189943,
+                "mean": 0.07393353113145845,
+                "std": 0.025321092992931272,
+                "n": 30
+            },
+            "krc": {
+                "median": 0.5357142857142857,
+                "mean": 0.5309523809523811,
+                "std": 0.23739181806340068,
+                "n": 30
+            }
+        },
+        "lime_target": {
+            "method": "LIME",
+            "runtime_seconds": {
+                "median": 0.030813250006758608,
+                "mean": 0.03213484000201182,
+                "std": 0.004421741410780084,
+                "n": 30
+            },
+            "sparsity_gini": {
+                "median": 0.48763156593243595,
+                "mean": 0.4931076676764344,
+                "std": 0.08587032699697868,
+                "n": 30
+            },
+            "infidelity": {
+                "median": 265.5463042552069,
+                "mean": 482.04433186556173,
+                "std": 613.8269941988095,
+                "n": 30
+            },
+            "sensitivity_n_1": {
+                "median": 0.9531583605990595,
+                "mean": 0.947274568810106,
+                "std": 0.03460607804879194,
+                "n": 30
+            },
+            "sensitivity_n_2": {
+                "median": 0.9595000717066262,
+                "mean": 0.9502070594395204,
+                "std": 0.03281351984571525,
+                "n": 30
+            },
+            "sensitivity_n_3": {
+                "median": 0.9646774586970183,
+                "mean": 0.9532241733322946,
+                "std": 0.03179720838395641,
+                "n": 30
+            },
+            "sensitivity_n_4": {
+                "median": 0.9610289262897629,
+                "mean": 0.9472652774201447,
+                "std": 0.0390237922043921,
+                "n": 30
+            },
+            "sensitivity_n_5": {
+                "median": 0.9609006670065912,
+                "mean": 0.9464741224607613,
+                "std": 0.04061114892787597,
+                "n": 30
+            },
+            "sensitivity_n_6": {
+                "median": 0.9602990007653555,
+                "mean": 0.9509492004449884,
+                "std": 0.035825531200037515,
+                "n": 30
+            },
+            "sensitivity_n_mean": {
+                "median": 0.9589690180121041,
+                "mean": 0.9492324003179693,
+                "std": 0.03445471654830898,
+                "n": 30
+            },
+            "aopcr_positive": {
+                "median": 48.69437350325286,
+                "mean": 77.2438211627702,
+                "std": 107.59933466477153,
+                "n": 30
+            },
+            "aopcr_negative": {
+                "median": -79.9894930673018,
+                "mean": -83.63250588575627,
+                "std": 94.68846849008119,
+                "n": 30
+            },
+            "effective_complexity_eps1": {
+                "median": 6.0,
+                "mean": 6.233333333333333,
+                "std": 0.5587684871413403,
+                "n": 30
+            },
+            "effective_complexity_eps5": {
+                "median": 4.0,
+                "mean": 4.166666666666667,
+                "std": 0.5821416398857662,
+                "n": 30
+            },
+            "effective_complexity_eps10": {
+                "median": 1.5,
+                "mean": 1.7333333333333334,
+                "std": 0.8137703743822469,
+                "n": 30
+            },
+            "max_sensitivity": {
+                "median": 0.2629914260992783,
+                "mean": 0.39391007609056644,
+                "std": 0.37376548457485337,
+                "n": 30
+            },
+            "vsi_top3": {
+                "median": 100.0,
+                "mean": 93.92592592592592,
+                "std": 9.209049047656325,
+                "n": 30
+            },
+            "vsi_top5": {
+                "median": 92.88888888888889,
+                "mean": 93.52592592592592,
+                "std": 5.475492223459298,
+                "n": 30
+            },
+            "nmae": {
+                "median": 0.0698467315357778,
+                "mean": 0.0675716067342513,
+                "std": 0.028123407498960383,
+                "n": 30
+            },
+            "krc": {
+                "median": 0.6071428571428572,
+                "mean": 0.6119047619047618,
+                "std": 0.1746554755723172,
+                "n": 30
+            },
+            "neighbourhood_fidelity": {
+                "median": 1324.0165562309148,
+                "mean": 4007.895474119714,
+                "std": 6850.492929911995,
+                "n": 30
+            }
+        },
+        "pdp_ice_target": {
+            "method": "PDP/ICE",
+            "runtime_seconds": {
+                "median": 0.18769039999460801,
+                "mean": 0.18769039999460801,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity": {
+                "median": 13.558675714124178,
+                "mean": 14.020557063291399,
+                "std": 3.3957162514462316,
+                "n": 8
+            },
+            "ice_heterogeneity_feature_0": {
+                "median": 21.223949322953278,
+                "mean": 21.223949322953278,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_1": {
+                "median": 13.995491240839183,
+                "mean": 13.995491240839183,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_2": {
+                "median": 10.663095814128354,
+                "mean": 10.663095814128354,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_3": {
+                "median": 10.631646929202553,
+                "mean": 10.631646929202553,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_4": {
+                "median": 14.036098630197133,
+                "mean": 14.036098630197133,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_5": {
+                "median": 11.357327310552694,
+                "mean": 11.357327310552694,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_6": {
+                "median": 13.121860187409174,
+                "mean": 13.121860187409174,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_feature_7": {
+                "median": 17.134987071048823,
+                "mean": 17.134987071048823,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share": {
+                "median": 0.01400051079798247,
+                "mean": 0.2471674916228824,
+                "std": 0.4094300024454855,
+                "n": 8
+            },
+            "ice_heterogeneity_share_feature_0": {
+                "median": 0.002230126808154528,
+                "mean": 0.002230126808154528,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_1": {
+                "median": 0.009827920177667291,
+                "mean": 0.009827920177667291,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_2": {
+                "median": 0.02015310643330832,
+                "mean": 0.02015310643330832,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_3": {
+                "median": 0.9642724290587902,
+                "mean": 0.9642724290587902,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_4": {
+                "median": 0.006398099531564864,
+                "mean": 0.006398099531564864,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_5": {
+                "median": 0.01817310141829765,
+                "mean": 0.01817310141829765,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_6": {
+                "median": 0.9481727328505314,
+                "mean": 0.9481727328505314,
+                "std": 0.0,
+                "n": 1
+            },
+            "ice_heterogeneity_share_feature_7": {
+                "median": 0.008112416704744899,
+                "mean": 0.008112416704744899,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "pfi_target": {
+            "method": "PFI",
+            "runtime_seconds": {
+                "median": 0.13562570000067353,
+                "mean": 0.13562570000067353,
+                "std": 0.0,
+                "n": 1
+            },
+            "sparsity_gini": {
+                "median": 0.6361179593026844,
+                "mean": 0.6361179593026844,
+                "std": 0.0,
+                "n": 1
+            },
+            "vsi_top3": {
+                "median": 100.0,
+                "mean": 100.0,
+                "std": 0.0,
+                "n": 1
+            },
+            "vsi_top5": {
+                "median": 100.0,
+                "mean": 100.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "integrated_gradients_target vs kernel_shap_local_target": {
+            "method": "IG vs KernelSHAP",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 0.9333333333333335,
+                "std": 0.1586984095231745,
+                "n": 30
+            }
+        },
+        "integrated_gradients_target vs lime_target": {
+            "method": "IG vs LIME",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 0.8555555555555556,
+                "std": 0.18625616238044682,
+                "n": 30
+            }
+        },
+        "kernel_shap_local_target vs lime_target": {
+            "method": "KernelSHAP vs LIME",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 0.8555555555555556,
+                "std": 0.16517854163687232,
+                "n": 30
+            }
+        },
+        "ale_target vs integrated_gradients_global_target": {
+            "method": "ALE vs IG global",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "ale_target vs kernel_shap_global_target": {
+            "method": "ALE vs KernelSHAP global",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "ale_target vs pdp_ice_target": {
+            "method": "ALE vs PDP/ICE",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "ale_target vs pfi_target": {
+            "method": "ALE vs PFI",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "integrated_gradients_global_target vs kernel_shap_global_target": {
+            "method": "IG global vs KernelSHAP global",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "integrated_gradients_global_target vs pdp_ice_target": {
+            "method": "IG global vs PDP/ICE",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "integrated_gradients_global_target vs pfi_target": {
+            "method": "IG global vs PFI",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "kernel_shap_global_target vs pdp_ice_target": {
+            "method": "KernelSHAP global vs PDP/ICE",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "kernel_shap_global_target vs pfi_target": {
+            "method": "KernelSHAP global vs PFI",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        },
+        "pdp_ice_target vs pfi_target": {
+            "method": "PDP/ICE vs PFI",
+            "feature_agreement_top3": {
+                "median": 1.0,
+                "mean": 1.0,
+                "std": 0.0,
+                "n": 1
+            }
+        }
+    }
+}

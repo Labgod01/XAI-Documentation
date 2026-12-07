@@ -1,0 +1,103 @@
+target,record,method,metric,median,mean,std,n
+target,ale_target,ALE,runtime_seconds,0.0831493000005139,0.0831493000005139,0.0,1
+target,counterfactuals_target,DiCE,runtime_seconds,0.2073311999993166,0.2198209766652629,0.04061982122134488,30
+target,counterfactuals_target,DiCE,validity,1.0,0.9888888888888888,0.059835164523716726,30
+target,counterfactuals_target,DiCE,proximity_continuous,-0.32523195769211155,-0.3581603263400876,0.17062756948456223,30
+target,counterfactuals_target,DiCE,proximity_categorical,,,,0
+target,counterfactuals_target,DiCE,cf_sparsity,1.3333333333333333,1.3333333333333335,0.2854496128592251,30
+target,counterfactuals_target,DiCE,justification,1.0,1.0,0.0,30
+target,integrated_gradients_global_target,IG global,runtime_seconds,0.2798575999913737,0.2798575999913737,0.0,1
+target,integrated_gradients_target,IG,runtime_seconds,0.010062550005386584,0.010911356668899922,0.002954514586519373,30
+target,integrated_gradients_target,IG,sparsity_gini,0.5268307080170831,0.539145874482892,0.09378949503198575,30
+target,integrated_gradients_target,IG,infidelity,19.9572483204768,23.93828628245269,16.69777230588649,30
+target,integrated_gradients_target,IG,sensitivity_n_1,0.997385203689894,0.9965975023848608,0.0035472504216049324,30
+target,integrated_gradients_target,IG,sensitivity_n_2,0.9972441003421033,0.9966183445048047,0.0030111673631678364,30
+target,integrated_gradients_target,IG,sensitivity_n_3,0.997066242388731,0.9964337876868948,0.0031982126951723196,30
+target,integrated_gradients_target,IG,sensitivity_n_4,0.9967830114826699,0.9964478577047979,0.0026998069013904474,30
+target,integrated_gradients_target,IG,sensitivity_n_5,0.9963906817265815,0.9960907564686448,0.002934876709669467,30
+target,integrated_gradients_target,IG,sensitivity_n_6,0.9968929611283158,0.9963577170926105,0.002371984232491675,30
+target,integrated_gradients_target,IG,sensitivity_n_mean,0.9966212873022485,0.9964243276404355,0.002611418900785751,30
+target,integrated_gradients_target,IG,aopcr_positive,48.504580093100664,78.82208813956875,108.11701462584739,30
+target,integrated_gradients_target,IG,aopcr_negative,-83.08934163799509,-84.96932227854059,94.73983745616863,30
+target,integrated_gradients_target,IG,effective_complexity_eps1,6.0,6.433333333333334,0.4955356249106168,30
+target,integrated_gradients_target,IG,effective_complexity_eps5,4.0,4.4,0.7571877794400365,30
+target,integrated_gradients_target,IG,effective_complexity_eps10,1.0,1.5666666666666667,0.8439325934114775,30
+target,integrated_gradients_target,IG,max_sensitivity,0.11230808418489778,0.11614280327118344,0.05509783301006427,30
+target,integrated_gradients_target,IG,nmae,0.07444554862502994,0.0741309605996275,0.026665531575763755,30
+target,integrated_gradients_target,IG,krc,0.5714285714285714,0.5571428571428572,0.2040408122440814,30
+target,kernel_shap_global_target,KernelSHAP global,runtime_seconds,42.86936369999603,42.86936369999603,0.0,1
+target,kernel_shap_local_target,KernelSHAP,runtime_seconds,0.07601800000702497,0.0791886300003777,0.012568384885415344,30
+target,kernel_shap_local_target,KernelSHAP,sparsity_gini,0.5474299116645571,0.542908598788506,0.10066069275290129,30
+target,kernel_shap_local_target,KernelSHAP,infidelity,57.778111063023005,65.54859457889962,29.224795637801236,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_1,0.9904499849264867,0.9866285119362123,0.012366426971864379,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_2,0.990519029510339,0.9862602644116095,0.013134464512128788,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_3,0.989024802710083,0.9835143072029325,0.017322557064629943,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_4,0.9883008327213635,0.9852403180239049,0.013936420840967712,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_5,0.987501317977467,0.9840637564511991,0.014004763032093099,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_6,0.989371076734118,0.9846729315621874,0.014212782970354108,30
+target,kernel_shap_local_target,KernelSHAP,sensitivity_n_mean,0.9892471270242816,0.9850633482646742,0.013510090047979258,30
+target,kernel_shap_local_target,KernelSHAP,aopcr_positive,49.045596593488,78.63358522450427,108.0464982731521,30
+target,kernel_shap_local_target,KernelSHAP,aopcr_negative,-80.87592014778406,-85.23515897189205,95.21807809402489,30
+target,kernel_shap_local_target,KernelSHAP,effective_complexity_eps1,6.0,6.3,0.5859465277082315,30
+target,kernel_shap_local_target,KernelSHAP,effective_complexity_eps5,4.0,4.5,0.6708203932499369,30
+target,kernel_shap_local_target,KernelSHAP,effective_complexity_eps10,1.0,1.6666666666666667,0.9428090415820632,30
+target,kernel_shap_local_target,KernelSHAP,max_sensitivity,0.09899703556871664,0.10214650650732998,0.045279976890216365,30
+target,kernel_shap_local_target,KernelSHAP,nmae,0.07455917163189943,0.07393353113145845,0.025321092992931272,30
+target,kernel_shap_local_target,KernelSHAP,krc,0.5357142857142857,0.5309523809523811,0.23739181806340068,30
+target,lime_target,LIME,runtime_seconds,0.030813250006758608,0.03213484000201182,0.004421741410780084,30
+target,lime_target,LIME,sparsity_gini,0.48763156593243595,0.4931076676764344,0.08587032699697868,30
+target,lime_target,LIME,infidelity,265.5463042552069,482.04433186556173,613.8269941988095,30
+target,lime_target,LIME,sensitivity_n_1,0.9531583605990595,0.947274568810106,0.03460607804879194,30
+target,lime_target,LIME,sensitivity_n_2,0.9595000717066262,0.9502070594395204,0.03281351984571525,30
+target,lime_target,LIME,sensitivity_n_3,0.9646774586970183,0.9532241733322946,0.03179720838395641,30
+target,lime_target,LIME,sensitivity_n_4,0.9610289262897629,0.9472652774201447,0.0390237922043921,30
+target,lime_target,LIME,sensitivity_n_5,0.9609006670065912,0.9464741224607613,0.04061114892787597,30
+target,lime_target,LIME,sensitivity_n_6,0.9602990007653555,0.9509492004449884,0.035825531200037515,30
+target,lime_target,LIME,sensitivity_n_mean,0.9589690180121041,0.9492324003179693,0.03445471654830898,30
+target,lime_target,LIME,aopcr_positive,48.69437350325286,77.2438211627702,107.59933466477153,30
+target,lime_target,LIME,aopcr_negative,-79.9894930673018,-83.63250588575627,94.68846849008119,30
+target,lime_target,LIME,effective_complexity_eps1,6.0,6.233333333333333,0.5587684871413403,30
+target,lime_target,LIME,effective_complexity_eps5,4.0,4.166666666666667,0.5821416398857662,30
+target,lime_target,LIME,effective_complexity_eps10,1.5,1.7333333333333334,0.8137703743822469,30
+target,lime_target,LIME,max_sensitivity,0.2629914260992783,0.39391007609056644,0.37376548457485337,30
+target,lime_target,LIME,vsi_top3,100.0,93.92592592592592,9.209049047656325,30
+target,lime_target,LIME,vsi_top5,92.88888888888889,93.52592592592592,5.475492223459298,30
+target,lime_target,LIME,nmae,0.0698467315357778,0.0675716067342513,0.028123407498960383,30
+target,lime_target,LIME,krc,0.6071428571428572,0.6119047619047618,0.1746554755723172,30
+target,lime_target,LIME,neighbourhood_fidelity,1324.0165562309148,4007.895474119714,6850.492929911995,30
+target,pdp_ice_target,PDP/ICE,runtime_seconds,0.18769039999460801,0.18769039999460801,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity,13.558675714124178,14.020557063291399,3.3957162514462316,8
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_0,21.223949322953278,21.223949322953278,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_1,13.995491240839183,13.995491240839183,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_2,10.663095814128354,10.663095814128354,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_3,10.631646929202553,10.631646929202553,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_4,14.036098630197133,14.036098630197133,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_5,11.357327310552694,11.357327310552694,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_6,13.121860187409174,13.121860187409174,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_feature_7,17.134987071048823,17.134987071048823,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share,0.01400051079798247,0.2471674916228824,0.4094300024454855,8
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_0,0.002230126808154528,0.002230126808154528,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_1,0.009827920177667291,0.009827920177667291,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_2,0.02015310643330832,0.02015310643330832,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_3,0.9642724290587902,0.9642724290587902,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_4,0.006398099531564864,0.006398099531564864,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_5,0.01817310141829765,0.01817310141829765,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_6,0.9481727328505314,0.9481727328505314,0.0,1
+target,pdp_ice_target,PDP/ICE,ice_heterogeneity_share_feature_7,0.008112416704744899,0.008112416704744899,0.0,1
+target,pfi_target,PFI,runtime_seconds,0.13562570000067353,0.13562570000067353,0.0,1
+target,pfi_target,PFI,sparsity_gini,0.6361179593026844,0.6361179593026844,0.0,1
+target,pfi_target,PFI,vsi_top3,100.0,100.0,0.0,1
+target,pfi_target,PFI,vsi_top5,100.0,100.0,0.0,1
+target,integrated_gradients_target vs kernel_shap_local_target,IG vs KernelSHAP,feature_agreement_top3,1.0,0.9333333333333335,0.1586984095231745,30
+target,integrated_gradients_target vs lime_target,IG vs LIME,feature_agreement_top3,1.0,0.8555555555555556,0.18625616238044682,30
+target,kernel_shap_local_target vs lime_target,KernelSHAP vs LIME,feature_agreement_top3,1.0,0.8555555555555556,0.16517854163687232,30
+target,ale_target vs integrated_gradients_global_target,ALE vs IG global,feature_agreement_top3,1.0,1.0,0.0,1
+target,ale_target vs kernel_shap_global_target,ALE vs KernelSHAP global,feature_agreement_top3,1.0,1.0,0.0,1
+target,ale_target vs pdp_ice_target,ALE vs PDP/ICE,feature_agreement_top3,1.0,1.0,0.0,1
+target,ale_target vs pfi_target,ALE vs PFI,feature_agreement_top3,1.0,1.0,0.0,1
+target,integrated_gradients_global_target vs kernel_shap_global_target,IG global vs KernelSHAP global,feature_agreement_top3,1.0,1.0,0.0,1
+target,integrated_gradients_global_target vs pdp_ice_target,IG global vs PDP/ICE,feature_agreement_top3,1.0,1.0,0.0,1
+target,integrated_gradients_global_target vs pfi_target,IG global vs PFI,feature_agreement_top3,1.0,1.0,0.0,1
+target,kernel_shap_global_target vs pdp_ice_target,KernelSHAP global vs PDP/ICE,feature_agreement_top3,1.0,1.0,0.0,1
+target,kernel_shap_global_target vs pfi_target,KernelSHAP global vs PFI,feature_agreement_top3,1.0,1.0,0.0,1
+target,pdp_ice_target vs pfi_target,PDP/ICE vs PFI,feature_agreement_top3,1.0,1.0,0.0,1

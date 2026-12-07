@@ -233,6 +233,7 @@ python main.py --data data.csv --model model.joblib --target label --task classi
 | `class_names` | από το μοντέλο | Ονόματα κλάσεων (LIME, Anchors, ALE, DiCE) |
 | `immutable_features` | `[]` | Features που το DiCE δεν αλλάζει ποτέ, π.χ. `["age", "sex"]` |
 | `features_to_plot` | `None` | Features στα plots του PDP/ICE και του ALE. `None`: τα 6 σημαντικότερα (PDP/ICE), τα 3 πρώτα (ALE) |
+| `lime_plot_top_k` | `5` | Πόσα features δείχνει το plot του LIME (αυτά με το μεγαλύτερο \|βάρος\|). Η εξήγηση έχει πάντα όλα τα features. `None`: όλα |
 | `categorical_number_features` | `[]` | Κατηγορίες γραμμένες ως αριθμοί, π.χ. `country = 0/1/2` (LIME, Anchors, DiCE). Οι στήλες κειμένου βρίσκονται αυτόματα |
 | `scoring_metric` | `accuracy` / `r2` | Μετρική του PFI, π.χ. `"accuracy"`, `"r2"` |
 | `feature_metadata` | `{}` | Περιγραφές και μονάδες των features για ένα LLM. Σώζεται στο `raw_results/feature_metadata.json` |
@@ -275,6 +276,40 @@ python main.py --demo nn_regression
 - Ο αριθμός των explanations που επέστρεψε κάθε μέθοδος.
 
 **Σημείωση:** Δεν υποστηρίζουν όλες οι μέθοδοι κάθε συνδυασμό task και scope. Για παράδειγμα, τα Anchors υποστηρίζονται μόνο για classification, ενώ τα ALE και PFI παράγουν global εξηγήσεις. Οι περιορισμοί αυτοί μπορεί να οδηγήσουν σε παράλειψη συγκεκριμένης εξήγησης χωρίς να σημαίνει απαραίτητα ότι απέτυχε ολόκληρη η εκτέλεση.
+
+## Αξιολόγηση των μεθόδων και αναφορά
+
+Η αξιολόγηση γίνεται σε δύο στάδια:
+
+1. **Stage 1** (`--evaluate`): οι μέθοδοι εξηγούν επιπλέον τα instances της αξιολόγησης και
+   αποθηκεύουν ό,τι χρειάζονται οι μετρικές στο `<output-dir>/evaluation_inputs/`.
+2. **Stage 2** (αμέσως μετά, ή αργότερα με `--evaluate-only` χωρίς να ξανατρέξουν οι μέθοδοι):
+   υπολογίζει τις μετρικές του `xai_assessment/` και γράφει στο `<output-dir>/evaluation_results/`:
+   - `metrics.csv` / `metrics.json`: διάμεσος, μέσος, std και n ανά μέθοδο και μετρική
+   - `metrics_per_instance.csv`: κάθε τιμή πίσω από τις συνόψεις
+     (`target, record, method, metric, instance_idx, value`, κενό `instance_idx` για global μετρικές)
+   - `run_info.json`: το task type κάθε target
+
+```bash
+python main.py --demo regression --evaluate --output-dir outputs/final_runs/regression
+python main.py --demo regression --evaluate-only --output-dir outputs/final_runs/regression
+```
+
+Η **αναφορά** (πίνακες, figures και ερμηνεία, για ανάγνωση στο GitHub χωρίς εκτέλεση κώδικα):
+
+```bash
+python make_report.py                                   # κάθε run του outputs/final_runs
+python make_report.py --results outputs/final_runs --out reports
+```
+
+Γράφει για κάθε run το `reports/<demo>/README.md` με:
+- πίνακα ανά κατηγορία μετρικών (διάμεσος [IQR] n, βέλος για την καλύτερη κατεύθυνση,
+  bold η καλύτερη τιμή, `n/a (λόγος)` όπου η μετρική δεν ορίζεται);
+- ένα figure ανά ομάδα μετρικών (trade-offs, συμπληρωματικές μετρικές, η μία εξηγεί την άλλη);
+- σύντομη ερμηνεία με τους αριθμούς του run.
+
+Ευρετήριο: [reports/README.md](reports/README.md).
+Κώδικας: `make_report.py` (πίνακες), `report_figures.py` (figures), `report_readme.py` (κείμενα).
 
 ## Πολλαπλοί στόχοι (multi-class, multi-label, multi-output, multi-target)
 

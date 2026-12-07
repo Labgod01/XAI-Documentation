@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import json
 from pathlib import Path
 from alibi.explainers.ale import ALE, plot_ale
+from evaluation_inputs import timed, save_record
 
 def run_ale(unified_payload, prepared_inputs, output_dir=None, df=None):
     """Generate ALE explanations for the active target."""
@@ -15,7 +16,8 @@ def run_ale(unified_payload, prepared_inputs, output_dir=None, df=None):
     metadata = prepared_inputs["metadata"]
     current_target = metadata["active_target"]
     scope = unified_payload["scope"] 
-    # targets = metadata.get("targets", [current_target])
+    # Multi-target: main.py runs this method once per target, on a single-target
+    # view of the model (multi_output.make_target_view)
     targets = [current_target]
 
     if df is None:
@@ -77,7 +79,7 @@ def run_ale(unified_payload, prepared_inputs, output_dir=None, df=None):
             )
 
             # Compute Accumulated Local Effects across the training dataset
-            ale_exp = ale_explainer.explain(X_np)
+            ale_exp, ale_seconds = timed(ale_explainer.explain, X_np)
 
             # Store explanation object in the dictionary
             ale_explanations[current_target] = ale_exp
@@ -102,17 +104,32 @@ def run_ale(unified_payload, prepared_inputs, output_dir=None, df=None):
             for target_feature in features_to_plot:
                 feat_idx = feature_names.index(target_feature)
 
-                ale_values = np.asarray(
-                    ale_exp.ale_values[feat_idx]
-                ).reshape(-1)
+                feat_idx = feature_names.index(target_feature)
+
+                # alibi: one ALE column per model output (regression: 1,
+                # classification: one per class)
+                ale_values = np.asarray(ale_exp.ale_values[feat_idx])
+                if ale_values.ndim == 1:
+                    ale_values = ale_values.reshape(-1, 1)
 
                 feature_grid = np.asarray(
                     ale_exp.feature_values[feat_idx]
                 ).reshape(-1)
 
+                if ale_values.shape[1] == 1:
+                    values_out = [float(v) for v in ale_values[:, 0]]
+                else:
+                    output_names = ale_exp.target_names
+                    if output_names is None or len(output_names) != ale_values.shape[1]:
+                        output_names = [f"output_{k}" for k in range(ale_values.shape[1])]
+                    values_out = {
+                        str(name): [float(v) for v in ale_values[:, k]]
+                        for k, name in enumerate(output_names)
+                    }
+
                 ale_llm_payload["features"][target_feature] = {
                     "feature_grid": [float(v) for v in feature_grid],
-                    "ale_values": [float(v) for v in ale_values]
+                    "ale_values": values_out
                 }
 
             ale_raw_values[current_target] = ale_llm_payload
@@ -134,4 +151,22 @@ def run_ale(unified_payload, prepared_inputs, output_dir=None, df=None):
             plt.tight_layout()
             plt.savefig(plots_dir / f"ale_{current_target}.png", dpi=300)
             #plt.show()
+
+            # Evaluation inputs (--evaluate): ALE of every feature, already in
+            # ale_exp (the json and the plot show only some features)
+            if prepared_inputs.get("eval_instance_idx") is not None:
+                save_record(output_dir, f"ale_{current_target}", {
+                    "method": "ALE",
+                    "target": current_target,
+                    "feature_names": list(feature_names),
+                    # Output columns: one for regression; one per class, in
+                    # predict_proba order, for classification
+                    "classes": list(model.classes_) if task_type == "classification" else None,
+                    # One entry per feature (in feature_names order)
+                    "feature_values": [np.asarray(v, dtype=float).reshape(-1)
+                                       for v in ale_exp.feature_values],
+                    "ale_values": [np.asarray(v, dtype=float).reshape(len(g), -1)
+                                   for v, g in zip(ale_exp.ale_values, ale_exp.feature_values)],
+                    "seconds": ale_seconds,
+                })
     return ale_explanations
