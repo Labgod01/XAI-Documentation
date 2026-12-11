@@ -1,0 +1,14 @@
+target,method_a,method_b,scope,metric,median,q1,q3,n,n_items
+target,IG,KernelSHAP,local,feature_agreement_top3,1.0,1.0,1.0,30,30
+target,IG,LIME,local,feature_agreement_top3,1.0,0.6666666666666666,1.0,30,30
+target,KernelSHAP,LIME,local,feature_agreement_top3,1.0,0.6666666666666666,1.0,30,30
+target,ALE,IG global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,ALE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,IG global,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,IG global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,IG global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+target,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1

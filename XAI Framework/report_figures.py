@@ -195,9 +195,11 @@ def place_labels(ax, xs, ys, labels):
             free = all(rect[2] < r[0] or rect[0] > r[2] or rect[3] < r[1] or rect[1] > r[3]
                        for r in taken)
             if free or k == len(LABEL_OFFSETS) - 1:
-                if k >= 6:
-                    text.arrow_patch = None
-                    text.set(arrowprops=dict(arrowstyle="-", color=TEXT_2, linewidth=0.8))
+                if k >= 6:                   # moved far: same label, with a leader line
+                    text.remove()
+                    ax.annotate(t, (x, y), xytext=(dx, dy), textcoords="offset points",
+                                ha=ha, fontsize=8, color=TEXT,
+                                arrowprops=dict(arrowstyle="-", color=TEXT_2, linewidth=0.8))
                 taken.append(rect)
                 break
             text.remove()

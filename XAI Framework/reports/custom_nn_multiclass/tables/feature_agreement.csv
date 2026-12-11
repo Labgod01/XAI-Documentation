@@ -1,0 +1,38 @@
+target,method_a,method_b,scope,metric,median,q1,q3,n,n_items
+species,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+species,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+species,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+species,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+species,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+species,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+species,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+species,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+species,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+species,ALE,IG global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,ALE,IG global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,ALE,IG global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,ALE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,IG global,KernelSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,KernelSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,KernelSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,IG global,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+species,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+species,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1

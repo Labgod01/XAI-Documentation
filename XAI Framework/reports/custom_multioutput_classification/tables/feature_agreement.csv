@@ -1,0 +1,83 @@
+target,method_a,method_b,scope,metric,median,q1,q3,n,n_items
+flag,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+flag,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+flag,IG,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+flag,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+flag,KernelSHAP,TreeSHAP,local,feature_agreement_top3,1.0,1.0,1.0,30,30
+flag,LIME,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+flag,ALE,IG global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,ALE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,ALE,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+flag,IG global,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,IG global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,IG global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,IG global,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+flag,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,KernelSHAP global,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+flag,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+flag,PDP/ICE,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+flag,PFI,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+risk,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,IG,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+risk,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+risk,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,IG,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+risk,IG,KernelSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,IG,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,IG,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+risk,KernelSHAP,TreeSHAP,local,feature_agreement_top3,1.0,0.6666666666666666,1.0,30,30
+risk,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+risk,KernelSHAP,TreeSHAP,local,feature_agreement_top3,1.0,0.6666666666666666,1.0,30,30
+risk,KernelSHAP,LIME,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,KernelSHAP,TreeSHAP,local,feature_agreement_top3,0.8333333333333333,0.6666666666666666,1.0,30,30
+risk,LIME,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,1.0,30,30
+risk,LIME,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.9166666666666666,30,30
+risk,LIME,TreeSHAP,local,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,30,30
+risk,ALE,IG global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,ALE,IG global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,IG global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,ALE,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,ALE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,ALE,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,IG global,KernelSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,KernelSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,IG global,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,IG global,KernelSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,IG global,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,PDP/ICE,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,KernelSHAP global,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,KernelSHAP global,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,PDP/ICE,PFI,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,PDP/ICE,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,PDP/ICE,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,PDP/ICE,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,PDP/ICE,PFI,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,PDP/ICE,TreeSHAP global,global,feature_agreement_top3,0.6666666666666666,0.6666666666666666,0.6666666666666666,1,1
+risk,PFI,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,PFI,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
+risk,PFI,TreeSHAP global,global,feature_agreement_top3,1.0,1.0,1.0,1,1
